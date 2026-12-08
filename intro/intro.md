@@ -12,7 +12,7 @@ date_footer: "YYYY-MM-DD"
 header_title: "How long can a sign run last?"
 ---
 
-Version 1.0, 2026-12-08. This text is licensed under CC BY 4.0.
+Version 1.0.1, 2026-12-08. Concept DOI: https://doi.org/10.5281/zenodo.24982612. This text is licensed under CC BY 4.0.
 
 This is an introductory text to the research paper *The longest sign run of Keiper-Li second differences is exactly 590*. It explains what the question is, why it stayed open, and what finally closed it. It assumes no formulas. Everything below is conditional on the Riemann hypothesis, as in the paper.
 
@@ -60,7 +60,7 @@ Claude (Anthropic) and Gemini (Google) were used in December 2026, under the aut
 
 # Read the research paper {#sec.read .unnumbered}
 
-*The longest sign run of Keiper-Li second differences is exactly 590*, Michaël Perreault. Preprint, version 1.0, 2026-12-08; it continues the paper [[Per26]](https://doi.org/10.5281/zenodo.24517615).
+*The longest sign run of Keiper-Li second differences is exactly 590*, Michaël Perreault. Preprint, version 1.0.1, 2026-12-08, Zenodo: [doi:10.5281/zenodo.24982612](https://doi.org/10.5281/zenodo.24982612); it continues the paper [[Per26]](https://doi.org/10.5281/zenodo.24517615).
 
 # References {#sec.refs .unnumbered}
 

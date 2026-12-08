@@ -19,7 +19,7 @@ header-includes:
 
 ```{=latex}
 \begingroup\small
-Version 1.0, 2026-12-08. This work is licensed under the Creative Commons Attribution 4.0 International License (CC BY 4.0), https://creativecommons.org/licenses/by/4.0/. The accompanying code is MIT-licensed.
+Version 1.0.1, 2026-12-08. DOI: https://doi.org/10.5281/zenodo.24982612 (concept DOI). This work is licensed under the Creative Commons Attribution 4.0 International License (CC BY 4.0), https://creativecommons.org/licenses/by/4.0/. The accompanying code is MIT-licensed.
 \par\endgroup
 ```
 

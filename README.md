@@ -4,7 +4,7 @@ Author: Michaël Perreault
 
 Assuming the Riemann hypothesis (RH) and rigorously computed zero data, the longest window on which the torus sum of the zero formula for the second differences of the Li coefficients keeps one sign is exactly 590 (strict and closed versions agree). This closes the bracket from 589 to 593 left by the earlier paper "The longest sign run of Keiper-Li second differences: a torus problem and its dual" (DOI 10.5281/zenodo.24517615). Length 591 is excluded by a hybrid one-phase and two-phase dual certificate, and length 590 is attained by an aligned witness built from 20,000 zeros. Each result carries its hypotheses and label in the paper.
 
-Status: version 1.0, 2026-12-08. Paper PDF: [keiper-li-exact-run-length.pdf](keiper-li-exact-run-length.pdf) (source: [paper.md](paper.md)). Short introduction: [intro/how-long-can-a-sign-run-last.pdf](intro/how-long-can-a-sign-run-last.pdf) (source: [intro/intro.md](intro/intro.md)).
+Status: version 1.0.1, 2026-12-08. Concept DOI: [10.5281/zenodo.24982612](https://doi.org/10.5281/zenodo.24982612). Paper PDF: [keiper-li-exact-run-length.pdf](keiper-li-exact-run-length.pdf) (source: [paper.md](paper.md)). Short introduction: [intro/how-long-can-a-sign-run-last.pdf](intro/how-long-can-a-sign-run-last.pdf) (source: [intro/intro.md](intro/intro.md)).
 
 ## Licences
 
