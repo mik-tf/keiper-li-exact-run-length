@@ -1,0 +1,20 @@
+cff-version: 1.2.0
+message: "If you use this work, please cite it as below."
+title: "The longest sign run of Keiper-Li second differences is exactly 590"
+type: software
+authors:
+  - family-names: Perreault
+    given-names: Michaël
+    orcid: "https://orcid.org/0009-0003-0017-7658"
+    affiliation: "Independent researcher"
+version: "1.0"
+date-released: "2026-12-08"
+license: CC-BY-4.0
+repository-code: "https://github.com/mik-tf/keiper-li-exact-run-length"
+keywords:
+  - Keiper-Li coefficients
+  - Li's criterion
+  - Riemann hypothesis
+  - sign runs
+  - exact rational certificate
+  - computer-assisted proof

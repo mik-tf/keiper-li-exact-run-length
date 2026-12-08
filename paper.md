@@ -1,0 +1,295 @@
+---
+title: "The longest sign run of Keiper-Li second differences is exactly 590"
+description: "Assuming the Riemann hypothesis and rigorous zero-counting data, the torus problem for the longest run of one sign among the second differences of the Li coefficients has value exactly 590. This closes the bracket from 589 to 593 left by an earlier paper: a hybrid one-phase and two-phase dual certificate excludes 591, and a 20,000-zero aligned witness attains 590."
+author: "Michaël Perreault"
+date: "2026-12-08"
+format: "article"
+toc: false
+header_footer_policy: "all"
+footer: "© 2026 Michaël Perreault · CC BY 4.0"
+pageof: true
+date_footer: "YYYY-MM-DD"
+header_title: "Longest sign run of Keiper-Li second differences is 590"
+header-includes:
+  - \renewcommand{\thetheorem}{T\arabic{theorem}}
+  - \sloppy
+---
+
+**Abstract.** Let $c_n=\lambda_{n+1}-2\lambda_n+\lambda_{n-1}$ be the second differences of the Li coefficients, and write $L^{*}_{\mathrm{strict}}$ and $L^{*}_{\mathrm{closed}}$ for the longest window on which the torus sum $F_x$ of the zero formula for $c_n$ is strictly positive, respectively non-negative, over all phases. An earlier paper [1] proved, assuming the Riemann hypothesis (RH), that $589\le L^{*}_{\mathrm{strict}}\le L^{*}_{\mathrm{closed}}\le593$. We prove that $L^{*}_{\mathrm{strict}}=L^{*}_{\mathrm{closed}}=590$. The upper bound is a finite dual certificate, checked in exact rational arithmetic, that excludes every window of length $591$: it conditions on the phases of the first two zeros and uses a Taylor bound over slabs of the first phase. The lower bound is an explicit witness of length $590$ built from the first $20{,}000$ zeros with an aligned tail, whose smallest value is at least $7.5362389\cdot10^{-8}$. Both bounds use certified zero data (Platt, Platt and Trudgian, the LMFDB) as named hypotheses. Consequently the longest run of $c_n$ is at most $590$ under RH, and equals $590$ under RH and the linear independence hypothesis $\mathrm{LI}_\theta$ of [1].
+
+```{=latex}
+\begingroup\small
+Version 1.0, 2026-12-08. This work is licensed under the Creative Commons Attribution 4.0 International License (CC BY 4.0), https://creativecommons.org/licenses/by/4.0/. The accompanying code is MIT-licensed.
+\par\endgroup
+```
+
+# Introduction {#sec.intro}
+
+This paper settles the one question the earlier paper [1] left open: the exact value of the torus problem for the longest sign run of the second differences of the Li coefficients. We use the notation of [1] and recall it briefly.
+
+Let $\lambda_n$ be the Li coefficients and put $c_n=\lambda_{n+1}-2\lambda_n+\lambda_{n-1}$ for $n\ge1$. Assume RH. Write the distinct ordinates of the zeros with $\gamma>0$ as $\gamma_1<\gamma_2<\cdots$, with multiplicities $m_k$, and put
+$$
+\theta_k=2\arctan\frac1{2\gamma_k},\quad w_k=\frac1{\tfrac14+\gamma_k^2},\quad a_k=2m_kw_k,\quad C=\sum_k a_k=2\lambda_1=2+\gamma_E-\log4\pi\approx0.0461914 .
+$$
+For $K\ge0$ the tail mass is $T_K=\sum_{k>K}a_k=C-\sum_{k\le K}a_k$. Then $c_n=\sum_k a_k\cos(n\theta_k)$. For phases $x=(x_k)$ on the infinite torus put
+$$
+F_x(j)=\sum_k a_k\cos(j\theta_k+x_k).
+$$
+A window of length $L$ is the set $\{0,\dots,L-1\}$. Let $L^{*}_{\mathrm{strict}}$ be the largest $L$ for which some $x$ has $F_x(j)>0$ on the whole window, and $L^{*}_{\mathrm{closed}}$ the largest $L$ with $F_x(j)\ge0$ on it. Two symmetries are used throughout: $F_{x+\pi}=-F_x$ (so a run of negative values is the same problem), and moving the window by $s$ replaces $x_k$ by $x_k+s\theta_k$ (so only windows starting at $0$ need be considered). The longest run $L_{\mathrm{RH}}$ of one sign of $c_n$ satisfies $L_{\mathrm{RH}}\le L^{*}_{\mathrm{strict}}\le L^{*}_{\mathrm{closed}}$, and $L_{\mathrm{RH}}=L^{*}_{\mathrm{strict}}$ under $\mathrm{LI}_\theta$ (the numbers $\pi,\theta_1,\theta_2,\dots$ are linearly independent over $\mathbb{Q}$) by Weyl equidistribution [1, Theorem on runs under independence].
+
+**What was known.** The earlier paper [1] proved $L^{*}_{\mathrm{closed}}\le593$ and exhibited a window of length $589$ with all values positive. The upper bound came from a dual certificate that conditions on the phase $x_1$ of the first zero only; the lower bound came from a witness that uses the first $1400$ zeros and an aligned tail.
+
+**Results.**
+
+| No. | Statement | Assumes | Status |
+|-----|-----------------------------------|-------------------|-----------|
+| T1 | $L^{*}_{\mathrm{strict}}=L^{*}_{\mathrm{closed}}=590$, so $L_{\mathrm{RH}}\le590$; and $L_{\mathrm{RH}}=590$ if $\mathrm{LI}_\theta$ holds | RH, (Z1), (Z2) | proved |
+| T2 | weighted bound lemma: a finite weight vector excludes an arc of the first phase | RH, (Z1) | proved |
+| T3 | no window of length $591$ has $F_x\ge0$ (hybrid one-phase and two-phase dual); so $L^{*}_{\mathrm{closed}}\le590$ | RH, (Z1) | proved, certified |
+| T4 | a window of length $590$ with $F_x>0$ exists; so $L^{*}_{\mathrm{strict}}\ge590$ | RH, (Z1), (Z2) | proved, certified |
+
+Two ideas replace the earlier steps. For the upper bound we condition on the phases of the first **two** zeros, not only the first. Once $x_1$ is in a small slab, the second zero is as strong as the first was, and a second family of weight vectors cuts off an arc of $x_2$. This moves the ceiling from $593$ to $590$. For the lower bound we use $K=20{,}000$ zeros instead of at most $2000$. The aligned tail loses a curvature term proportional to the tail mass $T_K$, and the loss is $6.06\cdot10^{-6}$ at $K=2000$ but only $2.10\cdot10^{-8}$ at $K=20{,}000$; the optimum margin of length $590$ is positive only once the loss is that small. This moves the floor from $589$ to $590$.
+
+![Closing the 589 to 593 bracket to exact 590: (a) the earlier bracket versus the two-phase dual ceiling at 591 and the 20,000-zero witness at 590; (b) best aligned-tail margin at L=590 as K grows from 2,000 to 20,000.](figures/fig1_bracket_pinch.png)
+
+<!-- audio-description
+Figure 1 has two panels. Panel (a) shows window lengths 589 to 594 on a horizontal axis: in the earlier paper, 589 is the floor, 594 is excluded, and 589 to 593 form a five-integer open gap; in this work, a green arrow moves the floor to a green star at 590 with margin plus 7.54e-8, and a dashed red arrow moves the exclusion down to 591 with max rho2 equal to 0.9326 less than 1. Panel (b) is a bar chart of the best aligned-tail margin at length 590 for K equal to 2,000, 5,000, 10,000 and 20,000 zeros: the bars rise from -1.29e-6 through -0.123e-6 and -0.010e-6 to cross zero at +0.0754e-6 as the endpoint tail loss drops from 6.06e-6 to 2.10e-8.
+-->
+
+Figure 1 summarizes both halves of this pinch: the five-integer open interval $[589,593]$ from [1] collapses to the single integer $590$, and the bar chart on the right shows why the positive witness at $L=590$ emerges only once $K$ reaches $20{,}000$.
+
+**Hypotheses on the zero data.** We separate what is proved here from what is read from published, rigorously computed tables of zeros. Throughout, RH is assumed.
+
+- **(Z1)** For $k=1,\dots,2000$ there are explicit rational intervals $I_k$, pairwise disjoint and listed in the archived file `z2000.json`, each containing a zero of odd multiplicity. This is the output of rigorous zero isolation, Platt [2] and Platt and Trudgian [3], and is cross-checked in the LMFDB [4].
+- **(Z2)** For $k=1,\dots,20{,}001$ the same tables give isolating intervals around $\gamma_k$, together with the completeness statement $N(\gamma_{20001}-2^{-30})=20{,}000$, where $N$ counts zeros with $0<\gamma\le T$ with multiplicity. Our own check by the Hardy function $Z$ (Section 5) shows $20{,}000$ sign changes of $Z$ on pairwise disjoint intervals. Together with completeness this proves that all $20{,}000$ zeros are simple: a zero of multiplicity $\ge2$ would use up two of the $20{,}000$ counted zeros without producing a sign change on a disjoint interval, leaving fewer than $20{,}000$ intervals.
+
+No other unproved input is used. Our own evaluations with `mpmath.siegelz` [5] are an independent cross-check of the data, not a replacement for it.
+
+# The weighted bound {#sec.weighted}
+
+Let $L\ge1$ and let $\beta=(\beta_0,\dots,\beta_{L-1})$ with $\beta_j\ge0$ and not all zero. Put $S=\sum_j\beta_j$ and $B(\theta)=\sum_j\beta_je^{ij\theta}$, so that $|B(\theta)|\le S$. Then
+$$
+\sum_j\beta_jF_x(j)=\sum_k a_k\,\mathrm{Re}\bigl(e^{ix_k}B(\theta_k)\bigr).
+$$
+If this is negative, some $F_x(j)$ is negative, so the window is excluded for both $L^{*}_{\mathrm{strict}}$ and $L^{*}_{\mathrm{closed}}$. This is weak duality.
+
+For (Z1) let $\theta^{\pm}_k$ be the angle interval of $I_k$, let $w^*_k$ be the lower end of $w$ over $I_k$ (the value at the right end of $I_k$), and let $W=C-2\sum_{k\le2000}w^*_k$, with $C$ replaced by a certified upper bound; one finds $W\le8.84678991389\cdot10^{-4}$. Let $\beta^*_k$ denote an upper bound of $|B|$ over $\Theta_k$ and $B_1,B_2$ boxes containing $B(\theta)$ for $\theta\in\Theta_1,\Theta_2$.
+
+```{=latex}
+\begin{lemma}[weighted bound]\label{lem:wb}
+```
+Assume RH and (Z1). Put
+$$
+H=\sum_{k=2}^{2000}2w^*_k\,\beta^*_k+WS,\qquad \rho=\frac{H}{2w^*_1|B_1|},\qquad \phi_0=-\arg B_1-\pi .
+$$
+For every $x$,
+$$
+\sum_j\beta_jF_x(j)\le-2w^*_1|B_1|\cos(x_1-\phi_0)+H .
+$$
+Hence if $\rho<1$ and $|x_1-\phi_0|<\arccos\rho$, some $F_x(j)$ with $0\le j<L$ is negative.
+```{=latex}
+\end{lemma}
+```
+
+<!-- statement
+id: T2
+label: PROVED
+-->
+
+*Proof.* For each $k\le2000$ choose one zero $\rho_k$ in $I_k$ of odd multiplicity; these are distinct zeros because the $I_k$ are disjoint. Its amplitude is $a_{\rho_k}=2m_{\rho_k}w_{\rho_k}\ge2w^*_k$, because $m_{\rho_k}\ge1$ and $w$ decreases in $\gamma$. Write $a_{\rho_k}=2w^*_k+e_k$ with $e_k\ge0$. Every zero not chosen contributes mass $r\ge0$ to $C$, and $\sum_ke_k+r=C-2\sum_{k\le 2000}w^*_k=W$ (using the certified upper bound for $C$ only makes $W$ larger).
+
+Each term $a\,\mathrm{Re}(e^{ix}B(\theta))$ is at most $a|B(\theta)|\le aS$. The unchosen zeros and the excesses $e_k$ therefore add at most $WS$. For $2\le k\le2000$ the base amplitude $2w^*_k$ adds at most $2w^*_k\beta^*_k$. For $k=1$ the term is $2w^*_1\mathrm{Re}(e^{ix_1}B(\theta_{\rho_1}))$ with $B(\theta_{\rho_1})$ in the box $B_1$; writing $B_1=|B_1|e^{i\arg B_1}$ and $\phi_0=-\arg B_1-\pi$ gives $\mathrm{Re}(e^{ix_1}B_1)=-|B_1|\cos(x_1-\phi_0)$. This proves the displayed inequality for the exact $B(\theta_{\rho_1})$ replaced by the box centre; Section 3 states how the box error is carried. If $\rho<1$ and $|x_1-\phi_0|<\arccos\rho$ then $\cos(x_1-\phi_0)>\rho$, so the right side is negative. Since $\beta_j\ge0$, some $F_x(j)<0$. $\square$
+
+**Conditioning on one phase is not enough for $591$.** Phase 1 of the next section shows what one phase can do: $52$ weight vectors with largest ratio $\rho_1^{\mathrm{up}}=0.998358299342<1$ each exclude an arc of $x_1$. Those arcs do not cover the circle at $L=591$, and the remaining part of the circle is handled by conditioning on $x_2$ as well.
+
+# The hybrid dual certificate for $L=591$ {#sec.dual}
+
+The first phase $x_1$ is treated by $52$ one-phase arcs (Phase 1, Lemma \ref{lem:wb}) and, where they do not reach, by $29$ slabs of the circle (Phase 2).
+
+**Phase 1.** For each of $52$ integer weight vectors, with entries nonnegative integers over $2^{50}$, Lemma \ref{lem:wb} gives an open arc of $x_1$ on which some window value is negative, provided the certified upper bound $\rho_{1}^{\mathrm{up}}<1$. The largest bound is $0.998358299342$. The arc is $(\phi_{\mathrm{hi}}+\delta-a_{\mathrm{lo}}+\epsilon,\ \phi_{\mathrm{lo}}-\delta+a_{\mathrm{lo}}-\epsilon)$, where $\phi_{\mathrm{lo}},\phi_{\mathrm{hi}}$ enclose $\phi_0$, $\delta$ is twice the relative error of $B_1$, $a_{\mathrm{lo}}$ is a lower bound of $\arccos\rho_1^{\mathrm{up}}$ and $\epsilon=2^{-90}$.
+
+**Phase 2: slabs.** A slab is an interval $[c_1-h_1,c_1+h_1]$ of $x_1$ with $h_1\le1$. For every vector $\beta$ attached to the slab we need an upper bound of the first-zero term over the whole slab. Let $y_1=c_1+\delta$, $|\delta|\le h_1$, and let $B_1$ be the box enclosing $B(\theta)$ for $\theta\in\Theta_1$. Put
+$$
+u_1=\cos c_1\,\mathrm{Re}B_1-\sin c_1\,\mathrm{Im}B_1,\qquad v_1=\sin c_1\,\mathrm{Re}B_1+\cos c_1\,\mathrm{Im}B_1,
+$$
+as interval enclosures. Then $\mathrm{Re}(e^{i(c_1+\delta)}B_1)=u_1\cos\delta-v_1\sin\delta$, and since $|\cos\delta-1|\le\delta^2/2\le h_1^2/2$ and $|\sin\delta|\le h_1$,
+$$
+R_1:=\sup_{|\delta|\le h_1}\mathrm{Re}\bigl(e^{i(c_1+\delta)}B_1\bigr)\le u_1+|u_1|\frac{h_1^2}2+|v_1|\,h_1 ,
+$$
+taken at the upper ends of the enclosures. This is the Taylor bound; its use of $h_1\le1$ is that $1-h_1^2/2>0$.
+
+The first-zero term is $a_{\rho_1}R$ with $a_{\rho_1}\ge2w^*_1$ and $R\le R_1$. If $R_1<0$ then $a_{\rho_1}R\le2w^*_1R_1$ (the larger amplitude only makes it more negative). If $R_1\ge0$ we use the upper end $w_1^{\mathrm{hi}}$ of $w$ over $I_1$ and write $a_{\rho_1}R_1\le2w_1^{\mathrm{hi}}R_1+e_1S$, the excess $e_1S$ being already inside $WS$. In both cases
+$$
+U_1=2w_{1,\mathrm{use}}R_1,\qquad w_{1,\mathrm{use}}=\begin{cases}w^*_1&R_1<0,\\ w^{\mathrm{hi}}_1&R_1\ge0,\end{cases}
+$$
+bounds the first-zero term for every $x_1$ in the slab.
+
+Now condition on $x_2$. Put $H_2=U_1+\sum_{k=3}^{2000}2w^*_k\beta^*_k+WS$ and, for the second zero with box $B_2$,
+$$
+\sum_j\beta_jF_x(j)\le H_2-2w^*_2|B_2|\cos(x_2-\phi_2),\qquad\phi_2=-\arg B_2-\pi .
+$$
+The proof is that of Lemma \ref{lem:wb}: for any $a\ge2w^*_2$ and any real $c=\cos(x_2-\phi_2)$ one has $-ac\le-2w^*_2c+e_2$ with $e_2=a-2w^*_2\ge0$, and $e_2|B_2|\le e_2S$ again belongs to $WS$. Let $\rho_2^{\mathrm{up}}$ be an upper bound of $H_2/(2w^*_2|B_2|)$ over the box: divide by a lower bound of $2w^*_2|B_2|$ if $H_2\ge0$ and by an upper bound if $H_2<0$. The slab and the vector exclude every $x_2$ with $\cos(x_2-\phi_2)>\rho_2^{\mathrm{up}}$. If $\rho_2^{\mathrm{up}}\le-1$ this is the whole circle. Otherwise it is the open arc $|x_2-\phi_2|<\arccos\rho_2^{\mathrm{up}}$. The lower bound of $\arccos\rho=\mathrm{atan2}(\sqrt{1-\rho^2},\rho)$ uses that it increases with $\sqrt{1-\rho^2}$ for $\rho\ge0$ and decreases with it for $\rho<0$, so for $\rho_2^{\mathrm{up}}<0$ the upper bound of the square root is used.
+
+A slab is *solved* when the $x_2$ arcs of its vectors cover the whole circle (checked as an exact rational cover with shifts by multiples of $2\pi$); then the open interval $(l_1+\epsilon,r_1-\epsilon)$ of $x_1$ is excluded for all $x_2,x_3,\dots$.
+
+```{=latex}
+\setcounter{theorem}{2}
+\begin{theorem}[no window of length 591]\label{thm:T3}
+```
+Assume RH and (Z1). For every $x$, $\min_{0\le j\le590}F_x(j)<0$. Hence $L^{*}_{\mathrm{closed}}\le590$, and so $L_{\mathrm{RH}}\le L^{*}_{\mathrm{strict}}\le L^{*}_{\mathrm{closed}}\le590$.
+```{=latex}
+\end{theorem}
+```
+
+<!-- statement
+id: T3
+label: PROVED
+certificate: C2 (certify_2phase_L591.py)
+-->
+
+*Proof.* The $52$ phase-one arcs and the $29$ solved slab intervals together cover the circle of $x_1$ (global chain of length $45$, smallest overlap $6.0\cdot10^{-4}$ radians; smallest overlap among the $x_2$ arcs of a slab $4.756\cdot10^{-4}$ radians). For $x_1$ in a phase-one arc Lemma \ref{lem:wb} gives a negative $F_x(j)$. For $x_1$ in a solved slab and any $x_2$, the Phase 2 bound gives a negative $F_x(j)$. Since $F_{x}$ for a window starting at $s$ equals $F_{x'}$ on the window at $0$ with $x'_k=x_k+s\theta_k$, all windows of length $591$ are excluded. The finite inequalities of Phase 1 and Phase 2 are verified by the script `certify_2phase_L591.py` in exact integer and rational arithmetic (Section 4), with the largest second-phase ratio $\rho_2^{\mathrm{up}}=0.932638313849$ and $W\le8.84678991389\cdot10^{-4}$. $\square$
+
+**Why the second phase helps.** On a slab the first-zero term is bounded by the number $U_1$, so the second zero carries its full amplitude $2w^*_2$ against $H_2$. Because $w^*_2$ is of the same order as $w^*_1$, the second condition is about as effective as the first, and $29$ slabs with $696$ vectors suffice.
+
+# Exact rational arithmetic {#sec.exact}
+
+The script `certify_2phase_L591.py` uses only Python integers and `Fraction`. Fixed-point numbers have $P=160$ bits; $\pi$ is computed by Machin's formula with an enclosure $[\pi_{\mathrm{lo}},\pi_{\mathrm{hi}}]$ satisfying $4(\pi_{\mathrm{hi}}-\pi_{\mathrm{lo}})<\epsilon$ (an assertion in the script); $\epsilon=2^{-90}$. The weight vectors are integers over $2^{50}$. The slab half-width assertion $h_1\le1$ is also in the script. Sines, cosines, logarithms and arctangents are enclosed by integer series with explicit remainders. No floating-point number enters a certified inequality.
+
+The script is built so that every division is by a certified positive lower bound; the circle-cover check shifts arcs by $m\cdot2\pi$ for $m\in\{-2,\dots,2\}$ with exact rationals; and the sign of $R_1$ and of $H_2$ decides which end of an interval is used, as in Section 3.
+
+# The aligned witness for length 590 {#sec.witness}
+
+We now construct $x$ with $F_x(j)>0$ for $0\le j\le589$. Let $L=590$, $\kappa=(L-1)/2=294.5$ and $K=20{,}000$.
+
+```{=latex}
+\begin{lemma}[aligned tail]\label{lem:tail}
+```
+Assume RH, let $K\ge1$ and let $\theta_{\mathrm{up}}\ge\theta_k$ for all $k>K$ with $(L-1)\theta_{\mathrm{up}}\le2\pi$. Choose $x_k=-\kappa\theta_k$ for $k>K$. Then for $0\le j\le L-1$,
+$$
+F_x(j)\ge\sum_{k\le K}a_k\cos(j\theta_k+x_k)+T_K\cos\bigl(|j-\kappa|\theta_{\mathrm{up}}\bigr).
+$$
+```{=latex}
+\end{lemma}
+```
+
+<!-- statement
+id: L1
+label: PROVED
+-->
+
+*Proof.* For $k>K$ the term is $a_k\cos((j-\kappa)\theta_k)$ and $|j-\kappa|\theta_k\le\kappa\theta_{\mathrm{up}}\le\pi$. Cosine decreases on $[0,\pi]$ and is even, so $\cos((j-\kappa)\theta_k)\ge\cos(|j-\kappa|\theta_{\mathrm{up}})$. Summing with weights $a_k\ge0$ over $k>K$ gives the factor $T_K$. $\square$
+
+**Data.** By (Z2), the zeros $k>K=20{,}000$ lie at $\gamma\ge\gamma_{20001}-2^{-30}$ (completeness), so $\theta_k\le\theta_{\mathrm{up}}$ with $\theta_{\mathrm{up}}\le5.5410458544\cdot10^{-5}$. The tail mass satisfies $T_K\ge1.58085814609\cdot10^{-4}$, from the certified upper bound for $\sum_{k\le K}a_k$ (the amplitudes $a_k=2w_k$ of the first $20{,}000$ zeros are exact since these zeros are simple). Then $(L-1)\theta_{\mathrm{up}}\ll2\pi$, so Lemma \ref{lem:tail} applies and the tail loses at most $T_K(1-\cos(\kappa\theta_{\mathrm{up}}))\approx T_K(\kappa\theta_{\mathrm{up}})^2/2=2.10\cdot10^{-8}$ at the window ends.
+
+**The witness.** The phases $y_k$ for $k\le20{,}000$ are dyadic rationals with denominator $2^{45}$, archived in `witness_590_K20000.json`. They were found by minimising the worst value of $F_x$ over the window with the aligned tail: a first-order search started from random phases (L-BFGS) reached margin $+2.88\cdot10^{-8}$, and $33$ steps of a sequential linear programme with a trust region (HiGHS) raised it to $+7.54015615\cdot10^{-8}$. Search is not part of the proof; only the final phases are.
+
+**The basin and the comb.** The search converges to the basin $(x_1,x_2,x_3)\approx(4.222,4.904,4.109)$ (or its window reflection $x'_k=-x_k-(L-1)\theta_k$, which gives approximately $(4.391,4.770)$ for the first two). In this basin $F_x$ on the window is an equiripple comb of eight troughs, at $j\in\{0,77,156\text{ to }157,247\text{ to }248,339,430,508\text{ to }509,589\}$, all at height within $4\cdot10^{-10}$ of each other (Table 3), the Chebyshev equioscillation pattern of a function pushed to its extreme under a fixed budget of mass.
+
+**Why $K=2000$ was not enough.** With $K=2000$ the tail mass is about $T_{2000}$ and the curvature loss at the endpoints is $6.06\cdot10^{-6}$, larger than the gain from the comb. The best aligned margin by $K$ is $-1.29\cdot10^{-6}$ ($K=2000$), $-1.23\cdot10^{-7}$ ($K=5000$), $-1.02\cdot10^{-8}$ ($K=10{,}000$), $+2.88\cdot10^{-8}$ ($K=20{,}000$, first-order search) and $+7.54\cdot10^{-8}$ after the trust-region refinement. A search for $L=590$ at $K=2000$ therefore reports a negative margin even though the pattern is already the right one. An earlier warm start from the length-$589$ basin stalled at $-1.286\cdot10^{-5}$ and never reached this one.
+
+![Certified data for both bounds: (a) the L=590 aligned-tail lower bound F_x(j) with its eight equiripple troughs at +7.54e-8; (b) the L=591 hybrid dual cover across x1 from 0 to 2pi, where 29 two-phase slabs close the remaining 19% gap with max rho2 <= 0.9326.](figures/fig2_witness_and_dual.png)
+
+<!-- audio-description
+Figure 2 has two panels built directly from the certified data files. Panel (a) plots the certified L=590 aligned-tail bound F_x(j) for j from 0 to 589: the curve stays strictly positive with seven arches peaking between 0.013 and 0.028 and eight green dots at the equiripple troughs near zero, with a callout pointing to the minimum at j=509 with value +7.536e-8. Panel (b) plots the L=591 hybrid dual cover across first-zero phase x1 from 0 to 2pi: light blue regions show the 81 percent of the circle covered by 52 one-phase arcs, and 29 teal horizontal bars cover the remaining gap around 3.63 to 4.91 radians with certified max rho2 values peaking at 0.9326, well below the dashed crimson threshold at 1.0.
+-->
+
+Figure 2 displays the certified objects on both sides of the boundary: the eight-trough equiripple witness at $L=590$ (left) and the 29 two-phase slabs closing the remaining $19\%$ of the $x_1$ circle at $L=591$ with a $6.7\%$ safety margin below $\rho_2=1$ (right).
+
+```{=latex}
+\begin{theorem}[a window of length 590]\label{thm:T4}
+```
+Assume RH, (Z1) and (Z2). There are phases $x$ with $F_x(j)>0$ for $0\le j\le589$. Hence $L^{*}_{\mathrm{strict}}\ge590$ and, with T3, $L^{*}_{\mathrm{strict}}=L^{*}_{\mathrm{closed}}=590$.
+```{=latex}
+\end{theorem}
+```
+
+<!-- statement
+id: T4
+label: PROVED
+certificate: C1 (certify_c1_L590.py)
+-->
+
+*Proof.* Take $y$ as above for $k\le20{,}000$ and $x_k=-\kappa\theta_k$ for $k>20{,}000$. By Lemma \ref{lem:tail}, $F_x(j)\ge M_j:=\sum_{k\le K}a_k\cos(j\theta_k+y_k)+T_K^{-}\cos(|j-\kappa|\theta_{\mathrm{up}})$ where $T_K^-$ is the certified lower end. For each $j=0,\dots,589$ the script `certify_c1_L590.py` evaluates $M_j$ as an exact rational lower bound: the $590\times20{,}000$ cosines are enclosed by rational series with remainder bounds, using the phases exactly, and the angles $\theta_k$ by rational enclosures of the isolating intervals (the amplitude and angle uncertainty of each of the first $20{,}000$ zeros is carried into the lower bound). The smallest certified value is $M_{509}\ge7.5362389\cdot10^{-8}>0$. Hence $F_x(j)>0$ on the window. $\square$
+
+*Proof of T1.* T3 gives $L^{*}_{\mathrm{closed}}\le590$ and T4 gives $L^{*}_{\mathrm{strict}}\ge590$; together with $L^{*}_{\mathrm{strict}}\le L^{*}_{\mathrm{closed}}$, $L^{*}_{\mathrm{strict}}=L^{*}_{\mathrm{closed}}=590$. The statement about $L_{\mathrm{RH}}$ is T1 of [1]: $L_{\mathrm{RH}}\le L^{*}_{\mathrm{strict}}$ always, and $L_{\mathrm{RH}}=L^{*}_{\mathrm{strict}}$ under $\mathrm{LI}_\theta$. $\square$
+
+**The Hardy-Z check.** For each of the $20{,}001$ zeros of (Z2) the script `certify_c1_L590.py` checks, with `mpmath.siegelz` at $30$ digits, that $Z(\gamma_k-2^{-30})$ and $Z(\gamma_k+2^{-30})$ have opposite signs, and that the intervals are disjoint. For $k\le20{,}000$ this gives $20{,}000$ sign changes of $Z$ on disjoint intervals. If a count of zeros in $(0,\gamma_{20001}-2^{-30}]$ is $20{,}000$ with multiplicity (completeness), and each of $20{,}000$ disjoint intervals contains an odd number of zeros, then every interval holds exactly one zero and it is simple. The count and the isolating intervals are read from [2,3,4]; the sign changes are our own, and an independent $50$-digit `mpmath` check confirms all ten lowest window margins lie strictly above the rational lower bounds.
+
+# The frontier {#sec.frontier}
+
+Table 1 lists the status of each length near the optimum.
+
+| $L$ | status | evidence |
+|---|---|---|
+| 589 | attained (lower bound) | witness of [1], $K=1400$, margin $+5.472\cdot10^{-5}$ |
+| 590 | **exact optimum** | aligned witness, $K=20{,}000$, margin $+7.5362389\cdot10^{-8}$ |
+| 591 | impossible | hybrid dual (T3), 52 one-phase arcs + 29 two-phase slabs (748 vectors) |
+| 592 | impossible | two-phase dual, $\max G_2=-9.95\cdot10^{-5}$ |
+| 593 | impossible | two-phase dual, $\max G_2=-1.73\cdot10^{-4}$ |
+| 594 | impossible | one-phase dual, $\max G_1=-2.58\cdot10^{-5}$ (superseded by T3) |
+
+Table 1: the status of the window lengths $589,\dots,594$ under RH and the zero data. A single certificate for $591$ already implies $592$ to $594$, since a longer window contains a window of length $591$.
+
+**Certificate parameters.**
+
+| item | $L=591$ certificate (C2) | $L=590$ certificate (C1) |
+|---|---|---|
+| script | `certify_2phase_L591.py` | `certify_c1_L590.py` |
+| zeros used | first $2000$ (`z2000.json`) | first $20{,}001$ (`z20001_lmfdb.txt`) |
+| zero file hash | `22b58dc39aec6048` | `30756d1fe530a84a` |
+| inputs | `vectors_2phase_L591.json` (`f07e9f86cf4f9df8`) | `witness_590_K20000.json` (`62eb40fbb79bbaa1`) |
+| script hash | `fe2b7e230d627f53` | `2e369f7635c31742` |
+| result hash | `cert_2phase_L591.json` (`97bc8bb8111d2237`) | `cert_c1_L590_K20000.json` (`bdf6720cd1c46b92`) |
+| arithmetic | integers and fractions, $P=160$ bits | rational sums, witness phases over $2^{45}$ |
+| outcome | PASS, $748$ vectors, $0$ errors | PASS, margin $\ge7.5362389\cdot10^{-8}$ |
+
+Table 2: the two certificates. The hashes are the first sixteen hexadecimal digits of each SHA-256.
+
+**The eight troughs.** Table 3 lists the ten smallest certified lower bounds of $F_x(j)$ on the length $590$ window.
+
+| $j$ | bound $/10^{-8}$ | $j$ | bound $/10^{-8}$ |
+|---|---|---|---|
+| 509 | 7.536238 | 247 | 7.538101 |
+| 508 | 7.536258 | 248 | 7.538118 |
+| 430 | 7.537104 | 156 | 7.539024 |
+| 589 | 7.537560 | 157 | 7.539054 |
+| 339 | 7.538077 | 77 | 7.539270 |
+
+Table 3: the ten smallest certified values of $F_x(j)$, $0\le j\le589$. They differ by less than $4\cdot10^{-11}$.
+
+# Remarks {#sec.remarks}
+
+**What is new.** Relative to [1], the upper bound drops from $593$ to $590$ and the lower bound rises from $589$ to $590$ because of two changes of method and nothing else: the second phase in the dual, and the number of zeros in the witness. The structure of the proof is that of [1].
+
+**What is not proved.** The statement $L_{\mathrm{RH}}=590$ needs $\mathrm{LI}_\theta$, which is unknown. Without it, the result is $L_{\mathrm{RH}}\le590$ (under RH and (Z1)); the lower bound $L_{\mathrm{RH}}\ge590$ is not asserted. RH is assumed throughout. The zero data (Z1) and (Z2) come from published rigorous computation; we did not recompute zero counts.
+
+**Limits of the method.** The lower bound uses $20{,}000$ zeros. Adding more zeros can only enlarge the margin at length $590$ but cannot make length $591$ feasible, because T3 excludes it.
+
+# Code and data {#sec.code .unnumbered}
+
+The certificate scripts, the zero lists, the weight vectors, the witness phases and the certificate records are in the folders `code` and `data` of the source tree of this paper. Both scripts need only Python 3 and `mpmath`; the $L=591$ script uses nothing outside the standard library.
+
+# Appendix: reproduction {#sec.appb .unnumbered}
+
+Python 3 and `mpmath` [5]. From the paper folder:
+
+- C2, no window of length $591$ (about $30$ s): `python3 code/certify_2phase_L591.py data/z2000.json data/vectors_2phase_L591.json OUT/cert_2phase_L591.json --jobs 16`. The last line printed is the status; the stored record is `data/cert_2phase_L591.json`.
+- C1, window of length $590$ (about $4$ minutes, dominated by the $20{,}001$ Hardy $Z$ checks): `python3 code/certify_c1_L590.py data/z20001_lmfdb.txt data/witness_590_K20000.json OUT/cert_c1_L590.json --jobs 16`. With `--skip-hardy` only the exact sums are re-run, about $20$ s; the output states the minimum margin $+0.000000075362389$ at $j=509$.
+
+The $Z$ check evaluates the Hardy function at $\gamma_k\pm2^{-30}$; the exact sums of C1 do not depend on it, but T4 needs it for the simplicity of the zeros (Section 5).
+
+# Use of AI {#sec.ai .unnumbered}
+
+Claude (Anthropic) and Gemini (Google) were used in December 2026, under the author's direction, for exploratory computation, derivations, code, figures, checks, literature search and drafting.
+
+# References {#sec.refs .unnumbered}
+
+[1] M. Perreault, *The longest sign run of Keiper-Li second differences: a torus problem and its dual*, Zenodo (concept DOI), https://doi.org/10.5281/zenodo.24517615.
+
+[2] D. J. Platt, *Isolating some non-trivial zeros of zeta*, Math. Comp. 86 (2017), 2449-2467. https://doi.org/10.1090/mcom/3198.
+
+[3] D. J. Platt and T. S. Trudgian, *The Riemann hypothesis is true up to $3\cdot10^{12}$*, Bull. London Math. Soc. 53 (2021), 792-797. https://doi.org/10.1112/blms.12460.
+
+[4] The LMFDB Collaboration, *The L-functions and Modular Forms Database*, zeros of the Riemann zeta function, https://www.lmfdb.org/zeros/zeta/
+
+[5] The mpmath development team, *mpmath: a Python library for arbitrary-precision floating-point arithmetic*, https://mpmath.org

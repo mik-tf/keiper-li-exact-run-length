@@ -1,0 +1,69 @@
+{
+  "purpose": "proof",
+  "certificate": "C1_L590_K20000",
+  "status": "PASS",
+  "arithmetic": "exact_python_int_and_Fraction_for_sum_and_tail",
+  "run_utc": "2026-12-08T06:35:44Z",
+  "claim": "L*_strict >= 590 (strictly positive window of 590 consecutive indices on the infinite torus, aligned tail, K=20000)",
+  "inputs_sha256": {
+    "zeros": "30756d1fe530a84ab25c9bfd95a142d20a75ca54ca9bd55fac7659951b6e75d8",
+    "witness": "62eb40fbb79bbaa1e3df7eed8ef51d51be5605ca65ffde4b7621712a173a7f2d"
+  },
+  "result": {
+    "L": 590,
+    "K": 20000,
+    "eps_exp": -30,
+    "certified_min_margin": "0.000000075362389",
+    "argmin_j": 509,
+    "T_K_lower": "0.000158085814609",
+    "theta_up_upper": "0.000055410458544",
+    "zeros_hardy_Z_checked": 20001,
+    "lowest_10": [
+      {
+        "j": 509,
+        "margin_lower": "0.00000007536238"
+      },
+      {
+        "j": 508,
+        "margin_lower": "0.00000007536258"
+      },
+      {
+        "j": 430,
+        "margin_lower": "0.00000007537104"
+      },
+      {
+        "j": 589,
+        "margin_lower": "0.00000007537560"
+      },
+      {
+        "j": 339,
+        "margin_lower": "0.00000007538077"
+      },
+      {
+        "j": 247,
+        "margin_lower": "0.00000007538101"
+      },
+      {
+        "j": 248,
+        "margin_lower": "0.00000007538118"
+      },
+      {
+        "j": 156,
+        "margin_lower": "0.00000007539024"
+      },
+      {
+        "j": 157,
+        "margin_lower": "0.00000007539054"
+      },
+      {
+        "j": 77,
+        "margin_lower": "0.00000007539270"
+      }
+    ]
+  },
+  "time_hardy_s": 213.63,
+  "time_sums_s": 2.44,
+  "time_total_s": 216.38,
+  "jobs": 16,
+  "provenance_note": "Zero intervals, simplicity and N(18046.8)=20000 come from the certified zero databases of D. J. Platt (Math. Comp. 86 (2017), 2449-2467) and D. J. Platt and T. S. Trudgian (Bull. London Math. Soc. 53 (2021), 792-797), as distributed in the LMFDB; the mpmath.siegelz Hardy Z checks recorded here are an independent cross-check. N(gamma_20001-2^-30)=20000 plus 20000 Hardy Z sign changes on disjoint intervals implies all 20000 zeros are simple."
+}

@@ -1,0 +1,36 @@
+{
+  "upload_type": "publication",
+  "publication_type": "preprint",
+  "title": "The longest sign run of Keiper-Li second differences is exactly 590",
+  "creators": [
+    {
+      "name": "Perreault, Michaël",
+      "orcid": "0009-0003-0017-7658",
+      "affiliation": "Independent researcher"
+    }
+  ],
+  "description": "<p>Assuming the Riemann hypothesis and rigorously computed zero data, the torus problem for the longest run of one sign among the second differences of the Li coefficients has value exactly 590, closing the bracket from 589 to 593 left by an earlier paper. A hybrid one-phase and two-phase dual certificate in exact rational arithmetic excludes length 591, and an aligned witness built from 20,000 zeros attains length 590 with smallest value at least 7.5362389e-08.</p>",
+  "keywords": [
+    "Keiper-Li coefficients",
+    "Li's criterion",
+    "Riemann hypothesis",
+    "sign runs",
+    "computer-assisted proof"
+  ],
+  "license": "cc-by-4.0",
+  "related_identifiers": [
+    {
+      "identifier": "10.5281/zenodo.24517615",
+      "relation": "continues",
+      "scheme": "doi",
+      "resource_type": "publication-article"
+    },
+    {
+      "identifier": "https://github.com/mik-tf/keiper-li-exact-run-length",
+      "relation": "isSupplementedBy",
+      "scheme": "url",
+      "resource_type": "software"
+    }
+  ],
+  "version": "1.0"
+}

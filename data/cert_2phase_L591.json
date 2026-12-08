@@ -1,0 +1,293 @@
+{
+  "purpose": "proof",
+  "certificate": "C2_2PHASE_L591",
+  "status": "PASS",
+  "arithmetic": "exact_python_int_and_Fraction_only_zero_float",
+  "run_utc": "2026-12-08T16:15:48Z",
+  "claim": "Under RH and part (a) of z2000.json, every window of L=591 consecutive c_n has a negative and a positive entry, hence L_RH <= L*_strict <= L*_closed <= 590.",
+  "inputs_sha256": {
+    "zeros": "22b58dc39aec60482f13855e893b3674c531ada620cd308046daddc7353e57bb",
+    "vectors": "f07e9f86cf4f9df84505e17395ae386c386a43bd90a5eb783f87f7a00de37cab"
+  },
+  "result": {
+    "L": 591,
+    "K": 2000,
+    "upper_bound_L_star": 590,
+    "W_up": "0.000884678991389",
+    "phase1_vectors": 52,
+    "phase1_max_rho_upper": "0.998358299342",
+    "phase2_slabs": 29,
+    "phase2_total_vectors": 696,
+    "phase2_max_rho_upper": "0.932638313849",
+    "min_x2_overlap_rad": "0.0004755794",
+    "global_x1_chain_len": 45,
+    "global_x1_min_overlap_rad": "0.0006000000",
+    "total_vectors_checked": 748
+  },
+  "time_sums_s": 14.01,
+  "time_total_s": 30.53,
+  "jobs": 16,
+  "slabs": [
+    {
+      "slab": 0,
+      "l1": "3.6333859774",
+      "r1": "3.6923447995",
+      "n_vecs": 24,
+      "chain_len": 4,
+      "max_rho2_upper": "0.711060122668",
+      "min_x2_overlap_rad": "0.0258927589"
+    },
+    {
+      "slab": 1,
+      "l1": "3.6913447995",
+      "r1": "3.7503036217",
+      "n_vecs": 24,
+      "chain_len": 4,
+      "max_rho2_upper": "0.742442466056",
+      "min_x2_overlap_rad": "0.0367072144"
+    },
+    {
+      "slab": 2,
+      "l1": "3.7493036217",
+      "r1": "3.7644933272",
+      "n_vecs": 24,
+      "chain_len": 4,
+      "max_rho2_upper": "0.748683853162",
+      "min_x2_overlap_rad": "0.0211550194"
+    },
+    {
+      "slab": 3,
+      "l1": "3.7638933272",
+      "r1": "3.7790830327",
+      "n_vecs": 24,
+      "chain_len": 4,
+      "max_rho2_upper": "0.754520030227",
+      "min_x2_overlap_rad": "0.0090847322"
+    },
+    {
+      "slab": 4,
+      "l1": "3.7784830327",
+      "r1": "3.8082624438",
+      "n_vecs": 24,
+      "chain_len": 4,
+      "max_rho2_upper": "0.773274469439",
+      "min_x2_overlap_rad": "0.0126188130"
+    },
+    {
+      "slab": 5,
+      "l1": "3.8072624438",
+      "r1": "3.8662212660",
+      "n_vecs": 24,
+      "chain_len": 5,
+      "max_rho2_upper": "0.818329298195",
+      "min_x2_overlap_rad": "0.0032177338"
+    },
+    {
+      "slab": 6,
+      "l1": "3.8652212660",
+      "r1": "3.8804109715",
+      "n_vecs": 24,
+      "chain_len": 5,
+      "max_rho2_upper": "0.825424234062",
+      "min_x2_overlap_rad": "0.0134487900"
+    },
+    {
+      "slab": 7,
+      "l1": "3.8798109715",
+      "r1": "3.8950006770",
+      "n_vecs": 24,
+      "chain_len": 5,
+      "max_rho2_upper": "0.835600995318",
+      "min_x2_overlap_rad": "0.0240558972"
+    },
+    {
+      "slab": 8,
+      "l1": "3.8944006770",
+      "r1": "3.9241800881",
+      "n_vecs": 24,
+      "chain_len": 5,
+      "max_rho2_upper": "0.850878322686",
+      "min_x2_overlap_rad": "0.0286098463"
+    },
+    {
+      "slab": 9,
+      "l1": "3.9231800881",
+      "r1": "3.9821389103",
+      "n_vecs": 24,
+      "chain_len": 5,
+      "max_rho2_upper": "0.879011553565",
+      "min_x2_overlap_rad": "0.0412460305"
+    },
+    {
+      "slab": 10,
+      "l1": "3.9811389103",
+      "r1": "4.0109183213",
+      "n_vecs": 24,
+      "chain_len": 5,
+      "max_rho2_upper": "0.888778358453",
+      "min_x2_overlap_rad": "0.0117623352"
+    },
+    {
+      "slab": 11,
+      "l1": "4.0103183213",
+      "r1": "4.0400977324",
+      "n_vecs": 24,
+      "chain_len": 5,
+      "max_rho2_upper": "0.897700672427",
+      "min_x2_overlap_rad": "0.0136193732"
+    },
+    {
+      "slab": 12,
+      "l1": "4.0390977324",
+      "r1": "4.0688771435",
+      "n_vecs": 24,
+      "chain_len": 5,
+      "max_rho2_upper": "0.904835947291",
+      "min_x2_overlap_rad": "0.0215962646"
+    },
+    {
+      "slab": 13,
+      "l1": "4.0682771435",
+      "r1": "4.0980565546",
+      "n_vecs": 24,
+      "chain_len": 5,
+      "max_rho2_upper": "0.907479005115",
+      "min_x2_overlap_rad": "0.0278640668"
+    },
+    {
+      "slab": 14,
+      "l1": "4.0970565546",
+      "r1": "4.1560153767",
+      "n_vecs": 24,
+      "chain_len": 6,
+      "max_rho2_upper": "0.917500509573",
+      "min_x2_overlap_rad": "0.0341388427"
+    },
+    {
+      "slab": 15,
+      "l1": "4.1550153767",
+      "r1": "4.2139741989",
+      "n_vecs": 24,
+      "chain_len": 6,
+      "max_rho2_upper": "0.915781257556",
+      "min_x2_overlap_rad": "0.0963761410"
+    },
+    {
+      "slab": 16,
+      "l1": "4.2129741989",
+      "r1": "4.2719330210",
+      "n_vecs": 24,
+      "chain_len": 6,
+      "max_rho2_upper": "0.911366165536",
+      "min_x2_overlap_rad": "0.0426827812"
+    },
+    {
+      "slab": 17,
+      "l1": "4.2709330210",
+      "r1": "4.3007124321",
+      "n_vecs": 24,
+      "chain_len": 6,
+      "max_rho2_upper": "0.916628818713",
+      "min_x2_overlap_rad": "0.0142446878"
+    },
+    {
+      "slab": 18,
+      "l1": "4.3001124321",
+      "r1": "4.3298918432",
+      "n_vecs": 24,
+      "chain_len": 6,
+      "max_rho2_upper": "0.920372990331",
+      "min_x2_overlap_rad": "0.1092411733"
+    },
+    {
+      "slab": 19,
+      "l1": "4.3288918432",
+      "r1": "4.3878506653",
+      "n_vecs": 24,
+      "chain_len": 6,
+      "max_rho2_upper": "0.932638313849",
+      "min_x2_overlap_rad": "0.0601207957"
+    },
+    {
+      "slab": 20,
+      "l1": "4.3868506653",
+      "r1": "4.4458094875",
+      "n_vecs": 24,
+      "chain_len": 5,
+      "max_rho2_upper": "0.931320139586",
+      "min_x2_overlap_rad": "0.0229807190"
+    },
+    {
+      "slab": 21,
+      "l1": "4.4448094875",
+      "r1": "4.5037683096",
+      "n_vecs": 24,
+      "chain_len": 5,
+      "max_rho2_upper": "0.919618675350",
+      "min_x2_overlap_rad": "0.0876060386"
+    },
+    {
+      "slab": 22,
+      "l1": "4.5027683096",
+      "r1": "4.5617271318",
+      "n_vecs": 24,
+      "chain_len": 5,
+      "max_rho2_upper": "0.899793510258",
+      "min_x2_overlap_rad": "0.0130217041"
+    },
+    {
+      "slab": 23,
+      "l1": "4.5607271318",
+      "r1": "4.6196859539",
+      "n_vecs": 24,
+      "chain_len": 5,
+      "max_rho2_upper": "0.873952393335",
+      "min_x2_overlap_rad": "0.0707183952"
+    },
+    {
+      "slab": 24,
+      "l1": "4.6186859539",
+      "r1": "4.6776447761",
+      "n_vecs": 24,
+      "chain_len": 4,
+      "max_rho2_upper": "0.842647631373",
+      "min_x2_overlap_rad": "0.1258619007"
+    },
+    {
+      "slab": 25,
+      "l1": "4.6766447761",
+      "r1": "4.7356035982",
+      "n_vecs": 24,
+      "chain_len": 4,
+      "max_rho2_upper": "0.802751565988",
+      "min_x2_overlap_rad": "0.0004755794"
+    },
+    {
+      "slab": 26,
+      "l1": "4.7346035982",
+      "r1": "4.7935624204",
+      "n_vecs": 24,
+      "chain_len": 4,
+      "max_rho2_upper": "0.776792049858",
+      "min_x2_overlap_rad": "0.0817155971"
+    },
+    {
+      "slab": 27,
+      "l1": "4.7925624204",
+      "r1": "4.8515212425",
+      "n_vecs": 24,
+      "chain_len": 4,
+      "max_rho2_upper": "0.746068084473",
+      "min_x2_overlap_rad": "0.0452209275"
+    },
+    {
+      "slab": 28,
+      "l1": "4.8505212425",
+      "r1": "4.9094800647",
+      "n_vecs": 24,
+      "chain_len": 4,
+      "max_rho2_upper": "0.709043540106",
+      "min_x2_overlap_rad": "0.0326071998"
+    }
+  ]
+}
