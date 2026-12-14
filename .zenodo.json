@@ -9,7 +9,7 @@
       "affiliation": "Independent researcher"
     }
   ],
-  "description": "<p>Assuming the Riemann hypothesis and rigorously computed zero data, the torus problem for the longest run of one sign among the second differences of the Li coefficients has value exactly 590, closing the bracket from 589 to 593 left by an earlier paper. A hybrid one-phase and two-phase dual certificate in exact rational arithmetic excludes length 591, and an aligned witness built from 20,000 zeros attains length 590 with smallest value at least 7.5362389e-08.</p>",
+  "description": "<p>Assuming the Riemann hypothesis and rigorously computed zero data, the torus problem for the longest run of one sign among the second differences of the Li coefficients has value exactly 590, closing the bracket from 589 to 593 left by an earlier paper. A hybrid one-phase and two-phase dual certificate in exact rational arithmetic excludes length 591, and an aligned witness built from 20,000 zeros attains length 590 with smallest value at least 7.5362389e-08. Version 1.1.0 adds a machine-checked Lean 4 development of the logical assembly of the main theorem from the certified inequalities, which enter as named hypotheses; see the Version history. The archive also contains the certificate scripts and data (code/, data/) and the Lean 4 development (lean/).</p>",
   "keywords": [
     "Keiper-Li coefficients",
     "Li's criterion",
@@ -32,5 +32,5 @@
       "resource_type": "software"
     }
   ],
-  "version": "1.0.1"
+  "version": "1.1.0"
 }

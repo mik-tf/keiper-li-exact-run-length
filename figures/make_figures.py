@@ -52,25 +52,25 @@ def make_fig1():
     ax1.set_yticks([])
     ax1.set_xticks([589, 590, 591, 592, 593, 594])
     ax1.set_xticklabels(["589", "590", "591", "592", "593", "594"], fontsize=10, fontweight="bold")
-    ax1.set_xlabel("Window length L")
-    ax1.set_title("(a) Pinching the earlier [589, 593] bracket to 590", pad=10)
+    ax1.set_xlabel(r"window length $L$")
+    ax1.set_title(r"(a) Pinching the bracket $[589,593]$ of [1] to 590", pad=10)
     for sp in ("top", "right", "left"):
         ax1.spines[sp].set_visible(False)
 
-    # Row 1 (top, y=1.65): Earlier paper [1]
+    # Row 1 (top, y=1.65): bracket of [1]
     y_old = 1.65
-    ax1.text(588.35, y_old + 0.30, "Earlier paper [1] (1-phase dual, K=1400 witness):", fontsize=8.8, color=SLATE, fontweight="bold")
+    ax1.text(588.35, y_old + 0.30, r"Bracket of [1] (one-phase dual, $K=1400$ witness):", fontsize=8.8, color=SLATE, fontweight="bold")
     ax1.plot([589, 593], [y_old, y_old], color="#cbd5e1", lw=10, solid_capstyle="round", zorder=1)
     ax1.scatter([589], [y_old], s=85, color=NAVY, zorder=3)
     ax1.scatter([590, 591, 592, 593], [y_old]*4, s=55, facecolor="white", edgecolor=SLATE, lw=1.6, zorder=3)
     ax1.scatter([594], [y_old], s=85, color=CRIMSON, marker="X", zorder=3)
-    ax1.text(589, y_old - 0.27, "floor\n(K=1400)", ha="center", va="top", fontsize=7.8, color=NAVY)
-    ax1.text(591.5, y_old - 0.27, "open gap (5 integers)", ha="center", va="top", fontsize=8.0, color=SLATE, style="italic")
-    ax1.text(594, y_old - 0.27, "excluded\n(1-phase)", ha="center", va="top", fontsize=7.8, color=CRIMSON)
+    ax1.text(589, y_old - 0.27, r"floor" "\n" r"($K=1400$)", ha="center", va="top", fontsize=7.8, color=NAVY)
+    ax1.text(591.5, y_old - 0.27, "open: 590 to 593", ha="center", va="top", fontsize=8.0, color=SLATE, style="italic")
+    ax1.text(594, y_old - 0.27, "excluded\n(one phase)", ha="center", va="top", fontsize=7.8, color=CRIMSON)
 
     # Row 2 (bottom, y=0.55): This paper
     y_new = 0.55
-    ax1.text(588.35, y_new + 0.32, "This work (2-phase slab dual + K=20,000 witness):", fontsize=8.8, color="#0f172a", fontweight="bold")
+    ax1.text(588.35, y_new + 0.32, r"This paper (two-phase dual, $K=20{,}000$ witness):", fontsize=8.8, color="#0f172a", fontweight="bold")
     ax1.plot([591, 594], [y_new, y_new], color="#ffe4e6", lw=10, solid_capstyle="round", zorder=1)
     ax1.scatter([589], [y_new], s=60, color="#94a3b8", zorder=3)
     ax1.scatter([590], [y_new], s=190, color=EMERALD, marker="*", edgecolor="#064e3b", lw=0.8, zorder=5)
@@ -82,8 +82,8 @@ def make_fig1():
     ax1.annotate("", xy=(591.05, y_new + 0.17), xytext=(593.95, y_new + 0.17),
                  arrowprops=dict(arrowstyle="-|>", color=CRIMSON, lw=1.7, ls="--", mutation_scale=12))
 
-    ax1.text(590, y_new - 0.26, "EXACT OPTIMUM\n+7.54e-8", ha="center", va="top", fontsize=8.0, color="#065f46", fontweight="bold")
-    ax1.text(592.5, y_new - 0.26, "all excluded (L=591:\nmax rho2 = 0.9326 < 1)", ha="center", va="top", fontsize=7.8, color=CRIMSON)
+    ax1.text(590, y_new - 0.26, r"exact value" "\n" r"margin $+7.54\cdot10^{-8}$", ha="center", va="top", fontsize=8.0, color="#065f46", fontweight="bold")
+    ax1.text(592.5, y_new - 0.26, r"excluded ($L=591$:" "\n" r"$\max q_2^{\mathrm{up}}=0.9326 < 1$)", ha="center", va="top", fontsize=7.8, color=CRIMSON)
 
     # --- Panel B: Why K=20,000 was needed at L=590 ---
     Ks = np.array([2000, 5000, 10000, 20000], dtype=float)
@@ -92,17 +92,17 @@ def make_fig1():
 
     x_pos = np.arange(len(Ks))
     ax2.axhline(0.0, color="#0f172a", lw=1.0, ls="--", zorder=2)
-    ax2.axhspan(0.0, 0.35, color="#ecfdf5", alpha=0.85, zorder=0)
-    ax2.axhspan(-1.6, 0.0, color="#fff1f2", alpha=0.55, zorder=0)
+    ax2.axhspan(0.0, 0.35, color="#a7f3d0", alpha=0.30, lw=0, zorder=0)
+    ax2.axhspan(-1.6, 0.0, color="#fecdd3", alpha=0.30, lw=0, zorder=0)
 
     bars = ax2.bar(x_pos, margins, width=0.46, color=[CRIMSON, CRIMSON, CRIMSON, EMERALD],
                    edgecolor="#1e293b", linewidth=0.7, zorder=3)
     ax2.set_xticks(x_pos)
     ax2.set_xticklabels(["2,000", "5,000", "10,000", "20,000"])
-    ax2.set_xlabel("Explicit zeros K (aligned tail beyond K)")
-    ax2.set_ylabel("Best aligned margin at L=590 (x 1e-6)")
+    ax2.set_xlabel(r"explicit zeros $K$ (aligned tail beyond $K$)")
+    ax2.set_ylabel(r"best aligned margin at $L=590$ ($\times10^{-6}$)")
     ax2.set_ylim(-1.55, 0.32)
-    ax2.set_title("(b) Aligned-tail margin at L=590 crosses zero", pad=10)
+    ax2.set_title(r"(b) Aligned-tail margin at $L=590$ crosses zero", pad=10)
     ax2.grid(axis="y", color="#cbd5e1", lw=0.6, ls=":")
     ax2.spines["top"].set_visible(False)
     ax2.spines["right"].set_visible(False)
@@ -115,7 +115,7 @@ def make_fig1():
         ax2.text(i, m + dy, lbl, ha="center", va=va, fontsize=8.3, fontweight="bold", color=col)
 
     ax2.text(0.04, 0.90, "strictly positive (> 0)", transform=ax2.transAxes, fontsize=8.0, color="#065f46", fontweight="bold")
-    ax2.text(0.45, 0.14, "endpoint tail loss drops\n6.06e-6 -> 2.10e-8", transform=ax2.transAxes,
+    ax2.text(0.45, 0.14, r"endpoint tail loss drops" "\n" r"$6.06\cdot10^{-6}\to2.10\cdot10^{-8}$", transform=ax2.transAxes,
              fontsize=7.9, color=SLATE, bbox=dict(boxstyle="round,pad=0.30", fc="white", ec="#cbd5e1", lw=0.8))
 
     p1 = os.path.join(FIG_DIR, "fig1_bracket_pinch.png")
@@ -156,52 +156,48 @@ def make_fig2():
     fig, (ax1, ax2) = plt.subplots(1, 2, figsize=(10.5, 4.0), dpi=300)
     fig.subplots_adjust(left=0.08, right=0.98, top=0.86, bottom=0.16, wspace=0.28)
 
-    # --- Panel A: Certified L=590 waveform and 8 Chebyshev troughs ---
-    ax1.plot(j, F * 1e3, color=NAVY, lw=1.15, zorder=2, label="Aligned-tail bound F_x(j)")
+    # --- Panel A: Certified L=590 waveform and 7 Chebyshev troughs ---
+    ax1.plot(j, F * 1e3, color=NAVY, lw=1.15, zorder=2, label=r"aligned-tail bound $F_x(j)$")
     ax1.axhline(0.0, color=CRIMSON, lw=0.9, ls="--", zorder=1)
-    trough_js = [0, 77, 157, 247, 339, 430, 509, 589]
+    trough_js = [77, 157, 247, 339, 430, 509, 589]
     ax1.scatter(trough_js, F[trough_js] * 1e3, s=36, color=EMERALD, edgecolor="#064e3b", lw=0.7, zorder=4,
-                label="8 equiripple troughs (+7.54e-8)")
+                label=r"7 equiripple troughs, min $+7.536\cdot10^{-8}$ at $j=509$")
     ax1.set_xlim(-12, 602)
     ax1.set_ylim(-1.2, max(F) * 1e3 * 1.12)
-    ax1.set_xlabel("Window index j (0 to 589)")
-    ax1.set_ylabel("F_x(j) (x 1e-3)")
-    ax1.set_title("(a) Certified L=590 witness (K=20,000, 8 troughs)", pad=10)
+    ax1.set_xlabel(r"window index $j$ ($0\leq j\leq 589$)")
+    ax1.set_ylabel(r"$F_x(j)$ ($\times10^{-3}$)")
+    ax1.set_title(r"(a) Certified $L=590$ witness ($K=20{,}000$)", pad=10)
     ax1.grid(color="#e2e8f0", lw=0.6)
     ax1.spines["top"].set_visible(False)
     ax1.spines["right"].set_visible(False)
     ax1.legend(loc="upper center", frameon=True, facecolor="white", edgecolor="#cbd5e1", fontsize=8.0)
 
-    # Annotate minimum j=509 cleanly in open whitespace
-    ax1.annotate("min at j=509:\n+7.536e-8 > 0", xy=(509, F[509] * 1e3 + 0.3), xytext=(415, 16.5),
-                 fontsize=7.8, fontweight="bold", color="#065f46",
-                 arrowprops=dict(arrowstyle="->", color="#065f46", lw=1.15),
-                 bbox=dict(boxstyle="round,pad=0.28", fc="#ecfdf5", ec=EMERALD, lw=0.8))
 
     # --- Panel B: Hybrid 1-phase + 2-phase cover at L=591 ---
     two_pi = 2.0 * math.pi
     l1_min = min(float(s["l1"]) for s in slabs)
     r1_max = max(float(s["r1"]) for s in slabs)
-    ax2.axvspan(0.0, l1_min, color="#eff6ff", alpha=0.9, label="Phase 1 (52 1-phase arcs, 81%)")
-    ax2.axvspan(r1_max, two_pi, color="#eff6ff", alpha=0.9)
-    ax2.axhline(1.0, color=CRIMSON, lw=1.2, ls="--", zorder=3, label="Exclusion threshold (rho = 1)")
+    ax2.axvspan(0.0, l1_min, color="#bfdbfe", alpha=0.35, lw=0, label="phase 1: 52 arcs (about 80%)")
+    ax2.axvspan(r1_max, two_pi, color="#bfdbfe", alpha=0.35, lw=0)
+    ax2.axhline(1.0, color=CRIMSON, lw=1.2, ls="--", zorder=3, label=r"threshold $q=1$")
 
-    # Plot each of the 29 slabs as a horizontal bar at its certified max_rho2_upper
+    # Plot each of the 29 slabs as a horizontal bar at its certified upper bound q_2^up
     for idx_s, s in enumerate(slabs):
         l1 = float(s["l1"])
         r1 = float(s["r1"])
-        rho2 = float(s["max_rho2_upper"])
-        lbl = "Phase 2 (29 slabs, max rho2 <= 0.9326)" if idx_s == 0 else None
-        ax2.plot([l1, r1], [rho2, rho2], color=TEAL, lw=3.0, solid_capstyle="butt", zorder=4, label=lbl)
-        ax2.fill_between([l1, r1], 0.60, rho2, color="#ccfbf1", alpha=0.55, zorder=2)
+        q2 = float(s["max_rho2_upper"])
+        lbl = r"phase 2: 29 slabs, $q_2^{\mathrm{up}}\leq 0.9326$" if idx_s == 0 else None
+        ax2.plot([l1, r1], [q2, q2], color=TEAL, lw=3.0, solid_capstyle="butt", zorder=4, label=lbl)
+        ax2.fill_between([l1, r1], 0.60, q2, color="#5eead4", alpha=0.30, lw=0, zorder=2)
+        ax2.add_patch(patches.Rectangle((l1, 0.60), r1 - l1, q2 - 0.60, fill=False, ec=TEAL, lw=0.5, zorder=3))
 
     ax2.set_xlim(0.0, two_pi)
     ax2.set_ylim(0.62, 1.06)
     ax2.set_xticks([0, math.pi / 2, math.pi, 3 * math.pi / 2, two_pi])
-    ax2.set_xticklabels(["0", "pi/2", "pi", "3pi/2", "2pi"])
-    ax2.set_xlabel("First-zero phase x1 (radians)")
-    ax2.set_ylabel("Certified upper bound max rho2")
-    ax2.set_title("(b) L=591 hybrid dual cover across T1", pad=10)
+    ax2.set_xticklabels(["0", r"$\pi/2$", r"$\pi$", r"$3\pi/2$", r"$2\pi$"])
+    ax2.set_xlabel(r"first-zero phase $x_1$ (radians)")
+    ax2.set_ylabel(r"certified upper bound $q_2^{\mathrm{up}}$")
+    ax2.set_title(r"(b) $L=591$ cover of the first-phase circle", pad=10)
     ax2.grid(color="#e2e8f0", lw=0.6)
     ax2.spines["top"].set_visible(False)
     ax2.spines["right"].set_visible(False)

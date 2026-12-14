@@ -1,0 +1,42 @@
+BUILD_HOST a build host
+Lean (version 4.36.0, x86_64-unknown-linux-gnu, commit 611c117bfaf7b7ae1cfcf246ce6fba31e8f509e9, Release)
+BUILD_COMMAND lake build KeiperLiRun KeiperLiRun.AxiomCheck
+BUILD_START 2026-12-13T03:40:39Z
+ℹ [15/16] Built KeiperLiRun.AxiomCheck (399ms)
+info: KeiperLiRun/AxiomCheck.lean:3:0: 'KeiperLiRun.dual_identity' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: KeiperLiRun/AxiomCheck.lean:4:0: 'KeiperLiRun.weak_duality' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: KeiperLiRun/AxiomCheck.lean:5:0: 'KeiperLiRun.dual_exclusion' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: KeiperLiRun/AxiomCheck.lean:6:0: 'KeiperLiRun.t2_exclusion' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: KeiperLiRun/AxiomCheck.lean:7:0: 'KeiperLiRun.chain_sound' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: KeiperLiRun/AxiomCheck.lean:8:0: 'KeiperLiRun.cover_of_check' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: KeiperLiRun/AxiomCheck.lean:9:0: 'KeiperLiRun.tail_sum' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: KeiperLiRun/AxiomCheck.lean:10:0: 'KeiperLiRun.no_window_591' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: KeiperLiRun/AxiomCheck.lean:11:0: 'KeiperLiRun.shift_phase' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: KeiperLiRun/AxiomCheck.lean:12:0: 'KeiperLiRun.witness_590' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: KeiperLiRun/AxiomCheck.lean:13:0: 'KeiperLiRun.L_star' depends on axioms: [propext, Classical.choice, Quot.sound]
+Build completed successfully (16 jobs).
+	Command being timed: "nice -n 19 lake build KeiperLiRun KeiperLiRun.AxiomCheck"
+	User time (seconds): 0.31
+	System time (seconds): 0.19
+	Percent of CPU this job got: 86%
+	Elapsed (wall clock) time (h:mm:ss or m:ss): 0:00.58
+	Average shared text size (kbytes): 0
+	Average unshared data size (kbytes): 0
+	Average stack size (kbytes): 0
+	Average total size (kbytes): 0
+	Maximum resident set size (kbytes): 477828
+	Average resident set size (kbytes): 0
+	Major (requiring I/O) page faults: 0
+	Minor (reclaiming a frame) page faults: 15737
+	Voluntary context switches: 136
+	Involuntary context switches: 5
+	Swaps: 0
+	File system inputs: 0
+	File system outputs: 64
+	Socket messages sent: 0
+	Socket messages received: 0
+	Signals delivered: 0
+	Page size (bytes): 4096
+	Exit status: 0
+BUILD_RC=0
+BUILD_END 2026-12-13T03:40:39Z

@@ -3,7 +3,7 @@
   "certificate": "C1_L590_K20000",
   "status": "PASS",
   "arithmetic": "exact_python_int_and_Fraction_for_sum_and_tail",
-  "run_utc": "2026-12-08T06:35:44Z",
+  "run_utc": "2026-12-13T03:55:39Z",
   "claim": "L*_strict >= 590 (strictly positive window of 590 consecutive indices on the infinite torus, aligned tail, K=20000)",
   "inputs_sha256": {
     "zeros": "30756d1fe530a84ab25c9bfd95a142d20a75ca54ca9bd55fac7659951b6e75d8",
@@ -61,9 +61,9 @@
       }
     ]
   },
-  "time_hardy_s": 213.63,
-  "time_sums_s": 2.44,
-  "time_total_s": 216.38,
-  "jobs": 16,
-  "provenance_note": "Zero intervals, simplicity and N(18046.8)=20000 come from the certified zero databases of D. J. Platt (Math. Comp. 86 (2017), 2449-2467) and D. J. Platt and T. S. Trudgian (Bull. London Math. Soc. 53 (2021), 792-797), as distributed in the LMFDB; the mpmath.siegelz Hardy Z checks recorded here are an independent cross-check. N(gamma_20001-2^-30)=20000 plus 20000 Hardy Z sign changes on disjoint intervals implies all 20000 zeros are simple."
+  "time_hardy_s": 1048.28,
+  "time_sums_s": 14.75,
+  "time_total_s": 1064.63,
+  "jobs": 8,
+  "provenance_note": "Zero ordinates, their isolating Hardy Z sign changes and N(gamma_20001-2^-30)=20000 come from the certified zero computations of D. J. Platt (Math. Comp. 86 (2017), 2449-2467) and D. J. Platt and T. S. Trudgian (Bull. London Math. Soc. 53 (2021), 792-797), as distributed in the LMFDB. Simplicity of zeros 1..20000 follows from those certified isolating intervals, which lie in the pairwise disjoint intervals [gamma_k-2^-30, gamma_k+2^-30], together with that count. The mpmath.siegelz Hardy Z checks recorded here are a floating-point cross-check only; the proof does not use them."
 }

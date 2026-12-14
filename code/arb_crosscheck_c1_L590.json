@@ -1,0 +1,80 @@
+{
+  "purpose": "independent Arb cross-check of the C1 certificate; the proof rests on the C1 certificate itself",
+  "crosscheck_of": "C1_L590_K20000 (certify_c1_L590.py)",
+  "status": "PASS",
+  "arithmetic": "Arb ball arithmetic (python-flint)",
+  "python_flint": "0.9.0",
+  "prec_bits": 128,
+  "L": 590,
+  "K": 20000,
+  "min_lower": "7.537785e-08",
+  "argmin_j": 508,
+  "certificate_argmin_j": 509,
+  "certificate_min_margin": "0.000000075362389",
+  "T_K_lower": "1.580858146e-04",
+  "tolerance": 1e-09,
+  "lowest_10_compared": [
+    {
+      "j": 509,
+      "certificate": "0.00000007536238",
+      "arb_lower": "7.537897e-08",
+      "close": true
+    },
+    {
+      "j": 508,
+      "certificate": "0.00000007536258",
+      "arb_lower": "7.537785e-08",
+      "close": true
+    },
+    {
+      "j": 430,
+      "certificate": "0.00000007537104",
+      "arb_lower": "7.539162e-08",
+      "close": true
+    },
+    {
+      "j": 589,
+      "certificate": "0.00000007537560",
+      "arb_lower": "7.538101e-08",
+      "close": true
+    },
+    {
+      "j": 339,
+      "certificate": "0.00000007538077",
+      "arb_lower": "7.539624e-08",
+      "close": true
+    },
+    {
+      "j": 247,
+      "certificate": "0.00000007538101",
+      "arb_lower": "7.539228e-08",
+      "close": true
+    },
+    {
+      "j": 248,
+      "certificate": "0.00000007538118",
+      "arb_lower": "7.539322e-08",
+      "close": true
+    },
+    {
+      "j": 156,
+      "certificate": "0.00000007539024",
+      "arb_lower": "7.539711e-08",
+      "close": true
+    },
+    {
+      "j": 157,
+      "certificate": "0.00000007539054",
+      "arb_lower": "7.539801e-08",
+      "close": true
+    },
+    {
+      "j": 77,
+      "certificate": "0.00000007539270",
+      "arb_lower": "7.539524e-08",
+      "close": true
+    }
+  ],
+  "agrees_with_certificate": true,
+  "seconds": 2.7
+}

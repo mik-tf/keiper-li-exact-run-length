@@ -1,0 +1,24 @@
+LEANCHECKER_START 2026-12-13T03:40:40Z
+LEANCHECKER_COMMAND lake env leanchecker KeiperLiRun
+  wall 2.43 s, max rss 916628 kB
+LEANCHECKER_MODULE KeiperLiRun RC=0
+LEANCHECKER_COMMAND lake env leanchecker KeiperLiRun.AlignedTail
+  wall 0.99 s, max rss 452076 kB
+LEANCHECKER_MODULE KeiperLiRun.AlignedTail RC=0
+LEANCHECKER_COMMAND lake env leanchecker KeiperLiRun.Assembly
+  wall 1.11 s, max rss 454552 kB
+LEANCHECKER_MODULE KeiperLiRun.Assembly RC=0
+LEANCHECKER_COMMAND lake env leanchecker KeiperLiRun.AxiomCheck
+  wall 0.92 s, max rss 448108 kB
+LEANCHECKER_MODULE KeiperLiRun.AxiomCheck RC=0
+LEANCHECKER_COMMAND lake env leanchecker KeiperLiRun.Basic
+  wall 1.11 s, max rss 451460 kB
+LEANCHECKER_MODULE KeiperLiRun.Basic RC=0
+LEANCHECKER_COMMAND lake env leanchecker KeiperLiRun.CircleCover
+  wall 0.97 s, max rss 449520 kB
+LEANCHECKER_MODULE KeiperLiRun.CircleCover RC=0
+LEANCHECKER_COMMAND lake env leanchecker KeiperLiRun.WeakDuality
+  wall 0.97 s, max rss 451500 kB
+LEANCHECKER_MODULE KeiperLiRun.WeakDuality RC=0
+LEANCHECKER_RC=0
+LEANCHECKER_END 2026-12-13T03:40:48Z

@@ -13,21 +13,20 @@ Combined with C2_2PHASE_L591 (L_RH <= L*_strict <= L*_closed <= 590), this pins:
       L*_strict = L*_closed = 590  EXACTLY.
 
 Provenance of the zero data and what the Hardy Z checks add:
-  (a) The 20,001 zero intervals, the simplicity of the zeros (m_k = 1) and the zero-count
-      completeness N(18046.8) = 20,000 come from the certified zero databases: D. J. Platt,
-      "Isolating some non-trivial zeros of zeta", Math. Comp. 86 (2017), 2449-2467, and
-      D. J. Platt and T. S. Trudgian, "The Riemann hypothesis is true up to 3*10^12",
-      Bull. London Math. Soc. 53 (2021), 792-797, as distributed in the LMFDB. Our 30-digit
-      mpmath.siegelz checks on all 20,001 intervals [gamma_k - 2^-30, gamma_k + 2^-30] are an
-      independent numerical cross-check, not a replacement for that certified count.
-  (b) N(gamma_20001 - 2^-30) = 20,000 together with 20,000 distinct Hardy Z sign changes on
-      pairwise disjoint intervals strictly below gamma_20001 - 2^-30 implies that every
-      zero k = 1, ..., 20,000 is simple (m_k = 1): each sign-change interval holds an odd
-      number of zeros counted with multiplicity, so at least one, and 20,000 disjoint
-      intervals already account for all 20,000 zeros.
+  (a) The 20,001 zero ordinates, their isolating sign changes of the Hardy function Z and
+      the count N(gamma_20001 - 2^-30) = 20,000 come from the certified zero computations:
+      D. J. Platt, "Isolating some non-trivial zeros of zeta", Math. Comp. 86 (2017),
+      2449-2467, and D. J. Platt and T. S. Trudgian, "The Riemann hypothesis is true up to
+      3*10^12", Bull. London Math. Soc. 53 (2021), 792-797, as distributed in the LMFDB.
+  (b) Simplicity (m_k = 1 for k = 1, ..., 20,000) follows from (a) alone: each certified
+      isolating interval lies inside J_k = [gamma_k - 2^-30, gamma_k + 2^-30], the J_k are
+      pairwise disjoint, each holds a zero of odd multiplicity, and N = 20,000 leaves room
+      for exactly one simple zero in each.
+  (c) Our 30-digit mpmath.siegelz checks at gamma_k +/- 2^-30 are a floating-point
+      cross-check of (a); neither the exact sums nor the certified bound depend on them.
 
 Usage:
-  python3 certify_c1_L590.py z20000_lmfdb.txt witness_590.json cert_c1_L590.json [--jobs 16]
+  python3 certify_c1_L590.py z20001_lmfdb.txt witness_590_K20000.json cert_c1_L590_K20000.json [--jobs 16]
 """
 import argparse
 import datetime
@@ -360,6 +359,7 @@ def run(zpath, wpath, outpath, jobs, skip_hardy):
         "time_sums_s": round(t_sums, 2),
         "time_total_s": round(t_total, 2),
         "jobs": jobs,
+        "provenance_note": 'Zero ordinates, their isolating Hardy Z sign changes and N(gamma_20001-2^-30)=20000 come from the certified zero computations of D. J. Platt (Math. Comp. 86 (2017), 2449-2467) and D. J. Platt and T. S. Trudgian (Bull. London Math. Soc. 53 (2021), 792-797), as distributed in the LMFDB. Simplicity of zeros 1..20000 follows from those certified isolating intervals, which lie in the pairwise disjoint intervals [gamma_k-2^-30, gamma_k+2^-30], together with that count. The mpmath.siegelz Hardy Z checks recorded here are a floating-point cross-check only; the proof does not use them.',
     }
     with open(outpath, "w") as f:
         json.dump(cert, f, indent=2)

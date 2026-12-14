@@ -1,0 +1,26 @@
+{
+  "challenge_module": "Challenge",
+  "solution_module": "Solution",
+  "theorem_names": [
+    "KeiperLiRun.weak_duality",
+    "KeiperLiRun.dual_exclusion",
+    "KeiperLiRun.t2_exclusion",
+    "KeiperLiRun.chain_sound",
+    "KeiperLiRun.cover_of_check",
+    "KeiperLiRun.tail_sum",
+    "KeiperLiRun.no_window_591",
+    "KeiperLiRun.witness_590",
+    "KeiperLiRun.L_star"
+  ],
+  "definition_names": [],
+  "permitted_axioms": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+  ],
+  "external_kernels": {
+    "nanoda": [
+      "nanoda_bin"
+    ]
+  }
+}

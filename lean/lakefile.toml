@@ -1,0 +1,5 @@
+name = "KeiperLiRun"
+defaultTargets = ["KeiperLiRun"]
+
+[[lean_lib]]
+name = "KeiperLiRun"

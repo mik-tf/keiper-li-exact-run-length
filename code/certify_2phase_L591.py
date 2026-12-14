@@ -3,7 +3,7 @@
 
 Arithmetic: Python integers and fractions.Fraction only. Zero floating-point numbers in
 any decision, zero third-party libraries. Reuses the exact rational transcendental
-enclosures and fixed-point unit-circle tables of Paper 3's certify_c6.py.
+enclosures and fixed-point unit-circle tables of an earlier certifier, certify_c6.py.
 
 Theorem certified (conditional on RH and part (a) of z2000.json):
   Every window of L = 591 consecutive indices of Keiper-Li second differences c_n
@@ -252,21 +252,21 @@ def process_chunk(args):
     return sum_wlo, hacc, z0_data, z1_data
 
 
-def check_circle_cover(arcs, P2):
-    """Exact rational check that open arcs (lo, hi) mod P2 strictly cover [0, P2]."""
+def check_circle_cover(arcs, period):
+    """Exact rational check that open arcs (lo, hi) mod period strictly cover [0, period]."""
     if not arcs:
         return False, [], None, Fr(0)
     shifts = []
     for (l, r, tag) in arcs:
-        if r - l >= P2 + 2 * TINY:
-            return True, [tag], r - l - P2, None
+        if r - l >= period + 2 * TINY:
+            return True, [tag], r - l - period, None
         for m in (-2, -1, 0, 1, 2):
-            shifts.append((l + m * P2, r + m * P2, tag))
+            shifts.append((l + m * period, r + m * period, tag))
     cur = Fr(0)
     prev_r = None
     chain = []
     min_ov = None
-    while cur <= P2:
+    while cur <= period:
         cand = [s for s in shifts if s[0] < cur < s[1]]
         if not cand:
             return False, chain, min_ov, cur
@@ -276,8 +276,8 @@ def check_circle_cover(arcs, P2):
             min_ov = ov if min_ov is None else min(min_ov, ov)
         chain.append(best[2])
         prev_r = best[1]
-        if prev_r > P2:
-            return True, chain, (min_ov if min_ov is not None else P2), None
+        if prev_r > period:
+            return True, chain, (min_ov if min_ov is not None else period), None
         cur = prev_r - TINY
         if cur <= best[0]:
             return False, chain, min_ov, prev_r

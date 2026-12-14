@@ -2,7 +2,7 @@
 title: "How long can a sign run last? Introductory text to The longest sign run of Keiper-Li second differences is exactly 590"
 description: "An introduction, without needing the formulas, to the exact value 590 for the longest sign run of the second differences of the Li coefficients: why the answer was stuck between 589 and 593, and how two changes of method pinned it down."
 author: "Michaël Perreault"
-date: "2026-12-08"
+date: "2026-12-12"
 format: "article"
 toc: false
 header_footer_policy: "all"
@@ -12,9 +12,11 @@ date_footer: "YYYY-MM-DD"
 header_title: "How long can a sign run last?"
 ---
 
-Version 1.0.1, 2026-12-08. Concept DOI: https://doi.org/10.5281/zenodo.24982612. This text is licensed under CC BY 4.0.
+**Abstract.** This is an introductory text to the research paper *The longest sign run of Keiper-Li second differences is exactly 590*. It explains what the question is, why it stayed open, and what finally closed it. It assumes no formulas. Everything below is conditional on the Riemann hypothesis, as in the paper.
 
-This is an introductory text to the research paper *The longest sign run of Keiper-Li second differences is exactly 590*. It explains what the question is, why it stayed open, and what finally closed it. It assumes no formulas. Everything below is conditional on the Riemann hypothesis, as in the paper.
+**Keywords.** Keiper-Li coefficients; Riemann hypothesis; sign runs; computer-assisted proof.
+
+*Version 1.1.0, 2026-12-12. Concept DOI: https://doi.org/10.5281/zenodo.24982612. This text is licensed under CC BY 4.0.*
 
 # The question {#sec.question}
 
@@ -34,21 +36,21 @@ The torus problem has two sides. To show that a length is possible, one must fin
 
 The new idea is to fix the starting position of the second wave as well. Cut the possible positions of the first wave into thin slices. On each slice the first wave can be bounded by a single number, with a small and explicit error. Then the second wave, which is almost as strong as the first, plays the role the first one played before, and a second family of averages rules out its positions. Together, 52 averages for the first wave and 29 slices with 696 averages for the second cover every possibility, so no stretch of length 591 can stay positive.
 
-**Taking the floor up, from 589 to 590.** The witness needs enough zeros. Each zero added to the list lets the search shape the pattern a little better, and the leftover waves (all the zeros not on the list) can be lined up so they cost as little as possible. That leftover cost shrinks as the list grows. With 2,000 zeros it was about a six-millionth, which was larger than the room available at length 590. With 20,000 zeros it is about a fifty-millionth, and the room is slightly bigger than the cost.
+**Taking the floor up, from 589 to 590.** The witness needs enough zeros. Each zero added to the list lets the search shape the pattern a little better, and the leftover waves (all the zeros not on the list) can be lined up so they cost as little as possible. That leftover cost shrinks as the list grows. With 2,000 zeros it was about six millionths, which was larger than the room available at length 590. With 20,000 zeros it is about a fifty-millionth, and the room is slightly bigger than the cost.
 
-At the best starting positions the sequence over the stretch touches zero at eight places, as evenly as a well-tuned guitar string touches its nodes. The smallest value anywhere on the stretch is positive, though tiny: a little over seven in a hundred million. That is why the earlier searches with fewer zeros, and a search that started from the old 589 pattern, always ended slightly below zero.
+At the best starting positions the sequence over the stretch touches zero at seven places, as evenly as a well-tuned guitar string touches its nodes. The smallest value anywhere on the stretch is positive, though tiny: a little over seven in a hundred million. That is why the earlier searches with fewer zeros, and a search that started from the old 589 pattern, always ended slightly below zero.
 
-![Closing the 589 to 593 bracket to exact 590: (a) how the 20,000-zero witness raises the floor from 589 to 590 while the two-phase dual lowers the ceiling from 594 to 591; (b) why the best margin at length 590 turns positive only at 20,000 zeros.](figures/fig1_bracket_pinch.png)
+![Closing the 589 to 593 bracket to exact 590: (a) how the 20,000-zero witness raises the floor from 589 to 590 while the two-phase dual moves the smallest excluded length from 594 to 591; (b) why the best margin at length 590 turns positive only at 20,000 zeros.](figures/fig1_bracket_pinch.png)
 
 <!-- audio-description
-Figure 1 has two panels. Panel (a) shows window lengths 589 to 594 on a horizontal axis: the earlier paper left a five-integer open gap from 589 to 593, while this work pins the exact optimum at a green star at 590 (margin +7.54e-8) and rules out 591 and above with a two-phase dual cover (max rho2 equal to 0.9326, well below 1). Panel (b) is a bar chart showing the best margin at length 590 rising from -1.29e-6 at 2,000 zeros through -0.123e-6 at 5,000 and -0.010e-6 at 10,000 before crossing strictly above zero to +0.0754e-6 at 20,000 zeros.
+Figure 1 has two panels. Panel (a) shows window lengths 589 to 594 on a horizontal axis in two rows. The upper row is the earlier paper: 589 is reached by a 1,400-zero witness, 590 to 593 are hollow circles left open, and 594 is a red cross excluded by a one-phase dual. The lower row is this paper: the grey dot at 589 moves to a green star at 590 (margin +7.54e-8, from a 20,000-zero witness), and 591 to 594 are red crosses excluded by a two-phase dual cover (largest q2 equal to 0.9326, below 1). Panel (b) is a bar chart showing the best margin at length 590 rising from -1.29e-6 at 2,000 zeros through -0.123e-6 at 5,000 and -0.010e-6 at 10,000 before crossing strictly above zero to +0.0754e-6 at 20,000 zeros.
 -->
 
-Figure 1 shows both halves of the pinch side by side. On the left, the five-number gap between 589 and 593 closes completely onto the single exact answer 590; on the right, the bar chart shows why smaller zero tables kept missing it until 20,000 zeros shrank the tail loss below the true positive margin.
+Figure 1 shows both halves of the pinch side by side. On the left, the bracket from 589 to 593 left by the earlier paper closes onto the single exact answer 590; on the right, the bar chart shows why smaller zero tables kept missing it until 20,000 zeros shrank the tail loss below the true positive margin.
 
 # Is it really proved? {#sec.proved}
 
-Positive by seven in a hundred million is only convincing if the arithmetic is exact. Both bounds are checked with whole numbers and fractions, not rounded decimals, so there is no rounding error to worry about. The checks also rest on published, rigorously computed tables of the zeros (by Platt and by Platt and Trudgian, and the LMFDB), which are cited as hypotheses. In particular, the 20,000 zeros used must be known to be simple and complete, which the paper shows from those tables together with its own sign-change check of the Hardy function on 20,001 short intervals.
+Positive by seven in a hundred million is only convincing if the arithmetic is exact. Both bounds are checked with whole numbers and fractions, not rounded decimals, so there is no rounding error to worry about. The checks also rest on published, rigorously computed tables of the zeros (by Platt and by Platt and Trudgian, and the LMFDB), which are cited as hypotheses. In particular, the 20,000 zeros used must be known to be simple and complete, which the paper derives from those tables alone; a sign check of the Hardy function on 20,001 short intervals is only a cross-check.
 
 # What this does and does not show {#sec.scope}
 
@@ -60,7 +62,7 @@ Claude (Anthropic) and Gemini (Google) were used in December 2026, under the aut
 
 # Read the research paper {#sec.read .unnumbered}
 
-*The longest sign run of Keiper-Li second differences is exactly 590*, Michaël Perreault. Preprint, version 1.0.1, 2026-12-08, Zenodo: [doi:10.5281/zenodo.24982612](https://doi.org/10.5281/zenodo.24982612); it continues the paper [[Per26]](https://doi.org/10.5281/zenodo.24517615).
+*The longest sign run of Keiper-Li second differences is exactly 590*, Michaël Perreault. Preprint, version 1.1.0, 2026-12-12, Zenodo (concept DOI): [doi:10.5281/zenodo.24982612](https://doi.org/10.5281/zenodo.24982612); it continues the paper [[Per26]](https://doi.org/10.5281/zenodo.24517615).
 
 # References {#sec.refs .unnumbered}
 
