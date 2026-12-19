@@ -9,7 +9,7 @@
       "affiliation": "Independent researcher"
     }
   ],
-  "description": "<p>Assuming the Riemann hypothesis and rigorously computed zero data, the torus problem for the longest run of one sign among the second differences of the Li coefficients has value exactly 590, closing the bracket from 589 to 593 left by an earlier paper. A hybrid one-phase and two-phase dual certificate in exact rational arithmetic excludes length 591, and an aligned witness built from 20,000 zeros attains length 590 with smallest value at least 7.5362389e-08. Version 1.1.0 adds a machine-checked Lean 4 development of the logical assembly of the main theorem from the certified inequalities, which enter as named hypotheses; see the Version history. The archive also contains the certificate scripts and data (code/, data/) and the Lean 4 development (lean/).</p>",
+  "description": "<p>Assuming the Riemann hypothesis and rigorously computed zero data, the torus problem for the longest run of one sign among the second differences of the Li coefficients has value exactly 590, closing the bracket from 589 to 592 of Perreault (2026, doi:10.5281/zenodo.24517615). A hybrid one-phase and two-phase dual certificate in exact rational arithmetic excludes length 591, and an aligned witness built from 20,000 zeros attains length 590 with smallest value at least 7.5362389e-08. A companion Lean 4 development checks the logical assembly of the main theorem over an abstract cosine symbol cs with the exact rational certificates, RH, and zero-data bounds supplied as named structure hypotheses, while the actual numerical proofs rest on the exact rational Python certificates and an independent Arb cross-check. Version 1.2.0 corrects one statement of version 1.1.0 and clarifies the Lean 4 scope; see the Version history. The archive also contains the certificate scripts and data (code/, data/) and the Lean 4 development (lean/).</p>",
   "keywords": [
     "Keiper-Li coefficients",
     "Li's criterion",
@@ -32,5 +32,5 @@
       "resource_type": "software"
     }
   ],
-  "version": "1.1.0"
+  "version": "1.2.0"
 }

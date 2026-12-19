@@ -1,6 +1,6 @@
 # Lean 4 development
 
-A Lean 4 development of the logical assembly of the main theorem T1 of the paper (the longest sign run is exactly 590) from the certified inequalities. Lean v4.36.0 (see `lean-toolchain`), core library only, no Mathlib. No `sorry`, no `native_decide`, no new `axiom`. The arithmetic is over an abstract linearly ordered field (class `OF`, with the rationals as an instance), and the cosine is an abstract function `cs`.
+A Lean 4 development checking only the logical assembly of the main theorem T1 of the paper (the longest sign run is exactly 590) over an abstract linearly ordered field (class `OF`, with the rationals as an instance) and an abstract cosine symbol `cs`. The exact rational certificates, RH, and zero-data bounds are supplied as named structure hypotheses (`Cert591`, `CosFacts`, `Witness`), while the actual numerical proofs rest on the exact rational Python certificates (`code/`) and independent Arb cross-check. Lean v4.36.0 (see `lean-toolchain`), core library only, no Mathlib. No `sorry`, no `native_decide`, no new `axiom`.
 
 ## Build and check
 

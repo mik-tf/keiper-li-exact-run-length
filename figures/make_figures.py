@@ -42,7 +42,7 @@ AMBER = "#b45309"
 
 
 def make_fig1():
-    """Figure 1: Closing the [589, 593] bracket to exact 590 + K-scaling convergence."""
+    """Figure 1: Closing the [589, 592] bracket to exact 590 + K-scaling convergence."""
     fig, (ax1, ax2) = plt.subplots(1, 2, figsize=(10.5, 4.0), dpi=300, gridspec_kw={"width_ratios": [1.18, 1.0]})
     fig.subplots_adjust(left=0.06, right=0.98, top=0.86, bottom=0.16, wspace=0.28)
 
@@ -53,20 +53,20 @@ def make_fig1():
     ax1.set_xticks([589, 590, 591, 592, 593, 594])
     ax1.set_xticklabels(["589", "590", "591", "592", "593", "594"], fontsize=10, fontweight="bold")
     ax1.set_xlabel(r"window length $L$")
-    ax1.set_title(r"(a) Pinching the bracket $[589,593]$ of [1] to 590", pad=10)
+    ax1.set_title(r"(a) Pinching the bracket $[589,592]$ of [1] to 590", pad=10)
     for sp in ("top", "right", "left"):
         ax1.spines[sp].set_visible(False)
 
     # Row 1 (top, y=1.65): bracket of [1]
     y_old = 1.65
-    ax1.text(588.35, y_old + 0.30, r"Bracket of [1] (one-phase dual, $K=1400$ witness):", fontsize=8.8, color=SLATE, fontweight="bold")
-    ax1.plot([589, 593], [y_old, y_old], color="#cbd5e1", lw=10, solid_capstyle="round", zorder=1)
+    ax1.text(588.35, y_old + 0.30, r"Bracket of [1] ($K=1400$ witness, $593$ excluded):", fontsize=8.6, color=SLATE, fontweight="bold")
+    ax1.plot([589, 592], [y_old, y_old], color="#cbd5e1", lw=10, solid_capstyle="round", zorder=1)
     ax1.scatter([589], [y_old], s=85, color=NAVY, zorder=3)
-    ax1.scatter([590, 591, 592, 593], [y_old]*4, s=55, facecolor="white", edgecolor=SLATE, lw=1.6, zorder=3)
-    ax1.scatter([594], [y_old], s=85, color=CRIMSON, marker="X", zorder=3)
+    ax1.scatter([590, 591, 592], [y_old]*3, s=55, facecolor="white", edgecolor=SLATE, lw=1.6, zorder=3)
+    ax1.scatter([593, 594], [y_old]*2, s=85, color=CRIMSON, marker="X", zorder=3)
     ax1.text(589, y_old - 0.27, r"floor" "\n" r"($K=1400$)", ha="center", va="top", fontsize=7.8, color=NAVY)
-    ax1.text(591.5, y_old - 0.27, "open: 590 to 593", ha="center", va="top", fontsize=8.0, color=SLATE, style="italic")
-    ax1.text(594, y_old - 0.27, "excluded\n(one phase)", ha="center", va="top", fontsize=7.8, color=CRIMSON)
+    ax1.text(591.0, y_old - 0.27, "open: 590 to 592", ha="center", va="top", fontsize=8.0, color=SLATE, style="italic")
+    ax1.text(593.5, y_old - 0.27, "excluded\nin [1]", ha="center", va="top", fontsize=7.8, color=CRIMSON)
 
     # Row 2 (bottom, y=0.55): This paper
     y_new = 0.55
@@ -79,7 +79,7 @@ def make_fig1():
     # Pinch arrows (cleanly positioned without crossing markers)
     ax1.annotate("", xy=(589.80, y_new), xytext=(589.15, y_new),
                  arrowprops=dict(arrowstyle="-|>", color=EMERALD, lw=2.1, mutation_scale=13))
-    ax1.annotate("", xy=(591.05, y_new + 0.17), xytext=(593.95, y_new + 0.17),
+    ax1.annotate("", xy=(591.05, y_new + 0.17), xytext=(592.95, y_new + 0.17),
                  arrowprops=dict(arrowstyle="-|>", color=CRIMSON, lw=1.7, ls="--", mutation_scale=12))
 
     ax1.text(590, y_new - 0.26, r"exact value" "\n" r"margin $+7.54\cdot10^{-8}$", ha="center", va="top", fontsize=8.0, color="#065f46", fontweight="bold")
